@@ -1,0 +1,330 @@
+:root {
+  /* surfaces & text */
+  --bg: #faf9f5;
+  --bg-soft: #ffffff;
+  --border: #e5e2d8;
+  --text: #6b6a75;
+  --text-h: #1c1b22;
+  --code-bg: #f2f0e9;
+
+  /* accent */
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.08);
+  --accent-border: rgba(124, 58, 237, 0.45);
+
+  /* semantic */
+  --error: #dc2626;
+  --shadow:
+    rgba(28, 27, 34, 0.08) 0 10px 24px -8px, rgba(28, 27, 34, 0.05) 0 2px 6px -2px;
+
+  /* scene: grid & axes (read by useSceneHelpers) */
+  --grid: #e7e4da;
+  --grid-strong: #c9c4b4;
+  --axis-x: #b45309;   /* amber  */
+  --axis-f: #7c3aed;   /* violet */
+  --axis-y: #0e7490;   /* teal   */
+
+  /* scene: plot (read by useFunctionPlot) */
+  --plot-bg: #f4f2ec;
+  --plot-low: #e9e2f8;
+  --plot-high: #6d28d9;
+
+  /* scene: markers (read by useCriticalPointMarkers + descriptors) */
+  --marker-min: #15803d;
+  --marker-min-soft: rgba(21, 128, 61, 0.12);
+  --marker-max: #dc2626;
+  --marker-max-soft: rgba(220, 38, 38, 0.12);
+  --marker-saddle: #d97706;
+  --marker-saddle-soft: rgba(217, 119, 6, 0.14);
+  --marker-unknown: #64748b;
+
+  /* type */
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Consolas, "Cascadia Mono", monospace;
+
+  font: 16px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141318;
+    --bg-soft: #1c1b22;
+    --border: #2e2d38;
+    --text: #9d9aa8;
+    --text-h: #f0eef4;
+    --code-bg: #232230;
+
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.12);
+    --accent-border: rgba(167, 139, 250, 0.45);
+
+    --error: #f87171;
+    --shadow:
+      rgba(0, 0, 0, 0.5) 0 10px 24px -8px, rgba(0, 0, 0, 0.3) 0 2px 6px -2px;
+
+    --grid: #26252e;
+    --grid-strong: #3d3b48;
+    --axis-x: #f59e0b;
+    --axis-f: #a78bfa;
+    --axis-y: #22d3ee;
+
+    --plot-bg: #191821;
+    --plot-low: #2e2447;
+    --plot-high: #a78bfa;
+
+    --marker-min: #4ade80;
+    --marker-min-soft: rgba(74, 222, 128, 0.14);
+    --marker-max: #f87171;
+    --marker-max-soft: rgba(248, 113, 113, 0.14);
+    --marker-saddle: #fbbf24;
+    --marker-saddle-soft: rgba(251, 191, 36, 0.14);
+    --marker-unknown: #94a3b8;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+
+/* shared primitives */
+
+.mono {
+  font-family: var(--mono);
+}
+
+.dim {
+  color: var(--text);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+/* panel: the card every section sits in */
+.panel {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(16px, 2.5vw, 24px);
+  min-width: 0;   /* panels must be allowed to shrink below their content */
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-h);
+}
+
+.panel-head .mono {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* descriptors: classification, shared by panel + info card */
+.descriptor {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.descriptor[data-kind="local minimum"] {
+  color: var(--marker-min);
+  background: var(--marker-min-soft);
+}
+
+.descriptor[data-kind="local maximum"] {
+  color: var(--marker-max);
+  background: var(--marker-max-soft);
+}
+
+.descriptor[data-kind="saddle point"] {
+  color: var(--marker-saddle);
+  background: var(--marker-saddle-soft);
+}
+
+/* LaTeX (KaTeX) */
+.katex {
+  font-size: 1.05em;
+}
+
+.latex {
+  color: var(--text-h);
+}
+
+.math-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+/* buttons */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+/* chip: small buttons (examples, scene controls) */
+.chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent-border);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* chips floating over the canvas need translucency + blur */
+.chip.glass {
+  background: color-mix(in srgb, var(--bg-soft) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.chip.glass.on {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* form fields */
+.fields {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.field span {
+  font-weight: 600;
+}
+
+.field var {
+  font-style: italic;
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+.field input {
+  font: 15px var(--mono);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.field input::placeholder {
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field-vars input {
+  font-family: var(--sans);
+}
+
+/* examples row */
+.examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.examples-label {
+  font-size: 13px;
+}
+
+/* shared states */
+.error {
+  margin: 12px 0 0;
+  color: var(--error);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
